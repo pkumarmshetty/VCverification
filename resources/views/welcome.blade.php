@@ -12,7 +12,7 @@
          body {
          font-family: Arial, sans-serif;
          background-color: #f9f9f9;
-         margin: 0;
+         margin: 0 100px;
          padding: 20px;
          }
          #app {
@@ -145,12 +145,12 @@
       <h1>Upload VC Credential</h1>
       <!-- Tabs -->
       <div id="tabs">
-         <button id="tab-upload" class="tab-button active">Upload File</button>
-         <button id="tab-scan" class="tab-button">Scan QR</button>
+         <button type="button" id="tab-upload" class="tab-button active">Upload File</button>
+         <button type="button" id="tab-scan" class="tab-button">Scan QR</button>
       </div>
       <!-- File Upload Section -->
       <div class="flex items-center justify-center" id="uploadSection">
-         <input type="file" id="fileInput" accept="image/*" />
+         <input type="file" id="fileInput" accept="image/*,.pdf,.json,.jsonld" />
          <span id="statusIcon" style="margin-left: 10px;"></span>
       </div>
       <!-- QR Video Display -->
@@ -159,7 +159,7 @@
          
          <div id="resultBox" style="margin-top: 10px;">QR code</div>
          <div id="qrcodeResult" style="margin-top: 10px;"></div>
-         <button id="startScan">Start QR Scan</button>
+         <button type="button" id="startScan">Start QR Scan</button>
       </div>
       <br>
       <form id="credentialForm">
@@ -199,11 +199,20 @@
            const uploadSection = document.getElementById("uploadSection");
            const scanSection = document.getElementById("scanSection");
          
+           function clearAll() {
+             document.getElementById('fileInput').value = '';
+             document.getElementById('statusIcon').textContent = '';
+             document.getElementById('resultBox').textContent = 'QR code';
+             document.getElementById('qrcodeResult').textContent = '';
+             document.getElementById('credentialForm').reset();
+           }
+
            tabUpload.addEventListener("click", function () {
              tabUpload.classList.add("active");
              tabScan.classList.remove("active");
              uploadSection.style.display = "flex";
              scanSection.style.display = "none";
+             clearAll();
            });
          
            tabScan.addEventListener("click", function () {
@@ -211,6 +220,7 @@
              tabUpload.classList.remove("active");
              uploadSection.style.display = "none";
              scanSection.style.display = "block";
+             clearAll();
            });
          
            // Optional: Set default visibility
