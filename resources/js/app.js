@@ -3,6 +3,7 @@ import './bootstrap';
 import { vcVerification,vcQrCodeVerification } from 'inji-verify-sdk';
 
 function resultView(response) {
+  
   console.log("❌ Not a GraduationCredential");
   statusIcon.textContent = "❌";
 
@@ -16,7 +17,7 @@ function resultView(response) {
     try {
       // Parse the stringified JSON
       const parsedData = JSON.parse(response.data.credential)
-      debugger
+      
       console.log(parsedData);
 
       const credentialSubject = parsedData.credentialSubject;
@@ -59,7 +60,8 @@ fileInput.addEventListener('change', async (event) => {
 
   const file = event.target.files[0];
   if (!file) return;
-  let response = await vcVerification(file, 'https://injiverify.dpgongcp.com/v1/verify/vc-verification');
+  let response = await vcVerification(file, 'https://verify.dev-verifytt.gov.tt/v1/verify/vc-verification');
+  
   console.log("Raw response:", response);
   resultView(response);
   console.log(response.data.result)
@@ -109,7 +111,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       console.log("Scanned QR outside try:", scannedText);
 
       try {
-        let response = await vcQrCodeVerification(scannedText, 'https://injiverify.dpgongcp.com/v1/verify/vc-verification');
+        let response = await vcQrCodeVerification(scannedText, 'https://verify.dev-verifytt.gov.tt/v1/verify/vc-verification');
         console.log("Raw response:", response.data.result);
         if(response.data.result==="SUCCESS"){
           document.getElementById("qrcodeResult").textContent = "valid credential ✅";
